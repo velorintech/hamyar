@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="3 3 94 92" role="img" aria-label="Hamyar">
+<defs>
+<linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#c9ced6"/><stop offset=".8" stop-color="#6d737d"/><stop offset="1" stop-color="#f2f4f7"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#2a9dff"/><stop offset=".45" stop-color="#0336c9"/><stop offset="1" stop-color="#63ecff"/></linearGradient>
+<linearGradient id="d" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0ff"/><stop offset=".35" stop-color="#4c5a70"/><stop offset=".75" stop-color="#0c0f16"/><stop offset="1" stop-color="#343b48"/></linearGradient>
+</defs>
+<path d="M75 17 93 10 80 78C78 87 68 88 61 83L67 56Z" fill="url(#d)"/>
+<path d="M93 10 80 78C78 85 72 87 67 86" fill="none" stroke="#1fb4ff" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M75 17 93 10" stroke="#bfeaff" stroke-width="1.2"/>
+<path d="M26 17 15 74C14 81 11 83 6 82 12 89 25 90 28 80L40 21Z" fill="url(#b)"/>
+<path d="M26 17 15 74C14 81 11 83 6 82" fill="none" stroke="#6fe3ff" stroke-width="1" stroke-linecap="round"/>
+<path d="M31 56C43 47 51 70 70 60L68 69C49 81 42 57 29 65Z" fill="url(#b)"/>
+<path d="M26 17C31 11 42 11 45 18L38 46C50 41 55 56 72 45L69 62C51 74 44 49 34 57L29 79C27 86 22 87 18 85 23 81 23 78 24 73L35 22C34 16 30 15 26 17Z" fill="url(#s)"/>
+</svg>
