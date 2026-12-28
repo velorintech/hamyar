@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="fa-IR" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>همیار</title>
+  <link rel="icon" href="icons/icon48.png">
+  <link rel="stylesheet" href="newtab.css">
+  <link rel="stylesheet" href="ios.css">
+</head>
+<body data-theme="paper" data-accent="blue">
+  <div id="bg" class="bg" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+    <div id="bgImage" class="bg-image"></div>
+  </div>
+
+  <div class="os" id="os">
+    <header class="os-bar" id="osBar">
+      <div class="bar-side bar-start">
+        <button id="launcherBtn" class="bar-brand" type="button" data-i18n-title="bar.launcher">
+          <img src="icons/logo.svg" width="24" height="24" alt="">
+          <span class="bar-brand-name">همیار</span>
+        </button>
+        <div class="ws-switch" id="wsSwitchWrap">
+          <button id="workspaceSwitch" class="ws-btn" type="button" aria-haspopup="true" aria-expanded="false" data-i18n-title="bar.workspaces">
+            <span id="wsBtnIcon" class="ws-btn-icon"></span>
+            <span id="wsBtnName" class="ws-btn-name"></span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="workspaceMenu" class="ws-menu" role="menu" hidden></div>
+        </div>
+      </div>
+
+      <button id="barSearch" class="bar-search" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span data-i18n="bar.search"></span>
+        <kbd>Ctrl K</kbd>
+      </button>
+
+      <div class="bar-side bar-end">
+        <span class="bar-clock" data-i18n-title="bar.clockTitle">
+          <span id="barClock" class="bar-clock-time"></span>
+          <span id="barDate" class="bar-date"></span>
+        </span>
+        <button id="activityBtn" class="icon-btn" type="button" aria-expanded="false" data-i18n-title="bar.activity">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-7 4.5 14 2.5-7h4.5"/></svg>
+        </button>
+        <button id="settingsToggle" class="icon-btn" type="button" aria-expanded="false" data-i18n-title="bar.settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9"/><path d="M17 7h3"/><circle cx="15" cy="7" r="2"/><path d="M4 17h3"/><path d="M11 17h9"/><circle cx="9" cy="17" r="2"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="desktop" id="main">
+      <section class="hero">
+        <p id="greeting" class="greeting"></p>
+        <div class="clock-row">
+          <span id="clock" class="clock">۰۰:۰۰</span>
+          <span id="seconds" class="seconds"></span>
+        </div>
+        <p class="date-line">
+          <span id="dateJalali"></span>
+          <span id="dateSep" class="dot" hidden></span>
+          <span id="dateGregorian" hidden></span>
+        </p>
+
+        <div class="search-wrap">
+          <form id="searchForm" class="search" role="search" autocomplete="off">
+            <svg class="search-ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="q" name="q" type="text" spellcheck="false" data-i18n-aria="common.search" aria-autocomplete="list" aria-expanded="false">
+            <button class="search-btn" type="submit" data-i18n="common.search"></button>
+          </form>
+          <div id="suggest" class="suggest" role="listbox" data-i18n-aria="hero.recents" hidden></div>
+        </div>
+
+        <nav id="shortcuts" class="shortcuts" data-i18n-aria="tab.shortcuts"></nav>
+      </section>
+
+      <section id="widgetArea" class="widget-area" data-i18n-aria="widget.desktop">
+        <header class="section-head">
+          <div class="section-title">
+            <h2 data-i18n="widget.desktop"></h2>
+          </div>
+          <div class="section-tools">
+            <button id="widgetAddBtn" class="btn soft sm" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              <span data-i18n="widget.add"></span>
+            </button>
+          </div>
+        </header>
+        <div id="widgetGrid" class="widget-grid"></div>
+        <div id="widgetEmpty" class="empty-card" hidden>
+          <p data-i18n="widget.empty"></p>
+          <button id="widgetEmptyAdd" class="btn primary sm" type="button" data-i18n="widget.add"></button>
+        </div>
+      </section>
+
+      <section id="bookmarks" class="board" data-i18n-aria="board.title">
+        <header class="section-head">
+          <div class="section-title">
+            <h2 data-i18n="board.title"></h2>
+            <span id="bmCount" class="section-count"></span>
+          </div>
+          <div class="section-tools">
+            <input id="bmSearch" class="field sm" type="search" data-i18n-placeholder="board.searchPlaceholder" data-i18n-aria="board.searchAria">
+            <button id="bmAddBtn" class="btn soft sm" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              <span data-i18n="board.add"></span>
+            </button>
+            <button id="bmFolderAddBtn" class="btn ghost sm" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+              <span data-i18n="board.folderAdd"></span>
+            </button>
+          </div>
+        </header>
+        <nav id="bmFolders" class="folder-row" data-i18n-aria="board.title"></nav>
+        <div id="bmCrumbs" class="crumbs"></div>
+        <div id="bmGrid" class="bm-grid" aria-live="polite"></div>
+        <p id="bmEmpty" class="board-empty" hidden></p>
+      </section>
+
+      <footer class="footer" data-i18n="app.byline"></footer>
+    </main>
+
+    <nav class="dock" data-i18n-aria="widget.desktop">
+      <button id="dockLauncher" class="dock-launch" type="button" data-i18n-title="bar.launcher">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="18" cy="6" r="1.6"/><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/><circle cx="6" cy="18" r="1.6"/><circle cx="12" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/></svg>
+      </button>
+      <div id="dockApps" class="dock-apps"></div>
+      <span class="dock-sep"></span>
+      <div id="dockWs" class="dock-ws" hidden></div>
+      <button id="dockSettings" class="dock-app" type="button" data-i18n-title="bar.settings">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9"/><path d="M17 7h3"/><circle cx="15" cy="7" r="2"/><path d="M4 17h3"/><path d="M11 17h9"/><circle cx="9" cy="17" r="2"/></svg>
+      </button>
+    </nav>
+  </div>
+
+  <div id="windowLayer" class="window-layer"></div>
+
+  <div id="scrim" class="scrim"></div>
+
+  <aside id="panel" class="panel" aria-hidden="true" data-i18n-aria="panel.title">
+    <div class="panel-head">
+      <div class="panel-title">
+        <img src="icons/logo.svg" width="26" height="26" alt="">
+        <h2 data-i18n="panel.title"></h2>
+      </div>
+      <button id="panelClose" class="icon-btn sm" type="button" data-i18n-title="common.close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" type="button" role="tab" data-tab="general" data-i18n="tab.general"></button>
+      <button class="tab" type="button" role="tab" data-tab="look" data-i18n="tab.look"></button>
+      <button class="tab" type="button" role="tab" data-tab="workspaces" data-i18n="tab.workspaces"></button>
+      <button class="tab" type="button" role="tab" data-tab="widgets" data-i18n="tab.widgets"></button>
+      <button class="tab" type="button" role="tab" data-tab="bookmarks" data-i18n="tab.bookmarks"></button>
+      <button class="tab" type="button" role="tab" data-tab="search" data-i18n="tab.search"></button>
+      <button class="tab" type="button" role="tab" data-tab="shortcuts" data-i18n="tab.shortcuts"></button>
+      <button class="tab" type="button" role="tab" data-tab="about" data-i18n="tab.about"></button>
+      <button class="tab" type="button" role="tab" data-tab="support">حمایت</button>
+    </nav>
+
+    <div class="tab-body">
+      <section class="tab-pane active" data-pane="general">
+        <h3 data-i18n="general.language"></h3>
+        <select id="languageSelect" class="field select" data-i18n-aria="general.language">
+          <option value="fa"></option>
+          <option value="en"></option>
+        </select>
+
+        <h3 data-i18n="general.motion"></h3>
+        <select id="motionSelect" class="field select" data-i18n-aria="general.motion">
+          <option value="system"></option>
+          <option value="on"></option>
+          <option value="off"></option>
+        </select>
+
+        <div class="switch-list">
+          <label class="switch-row"><span data-i18n="general.activity"></span><input id="activityToggle" type="checkbox"><i class="switch"></i></label>
+          <label class="switch-row"><span data-i18n="general.startDefault"></span><input id="useDefaultOnStart" type="checkbox"><i class="switch"></i></label>
+        </div>
+      </section>
+
+      <section class="tab-pane" data-pane="look" hidden>
+        <h3 data-i18n="look.background"></h3>
+        <div id="themeSwatches" class="swatches"></div>
+        <div class="btn-row">
+          <button id="bgUploadBtn" class="btn soft sm" type="button" data-i18n="look.image"></button>
+          <button id="bgClearBtn" class="btn ghost sm" type="button" hidden data-i18n="look.imageRemove"></button>
+        </div>
+        <input id="bgFile" type="file" accept="image/*" hidden>
+
+        <h3 data-i18n="look.accent"></h3>
+        <div id="accentDots" class="accent-dots"></div>
+        <label class="custom-accent">
+          <span data-i18n="look.customAccent"></span>
+          <input id="customAccent" type="color" value="#0a84ff" data-i18n-aria="look.customAccent">
+        </label>
+
+        <h3 data-i18n="look.clock"></h3>
+        <div class="switch-list">
+          <label class="switch-row"><span data-i18n="look.showSeconds"></span><input type="checkbox" data-setting="showSeconds"><i class="switch"></i></label>
+          <label class="switch-row"><span data-i18n="look.clock24"></span><input type="checkbox" data-setting="clock24"><i class="switch"></i></label>
+          <label class="switch-row"><span data-i18n="look.showGregorian"></span><input type="checkbox" data-setting="showGregorian"><i class="switch"></i></label>
+        </div>
+      </section>
+
+      <section class="tab-pane" data-pane="workspaces" hidden>
+        <h3 data-i18n="ws.title"></h3>
+        <div id="panelWorkspaces" class="rows"></div>
+        <div class="btn-row">
+          <button id="wsNewBtn" class="btn soft sm" type="button" data-i18n="ws.new"></button>
+        </div>
+      </section>
+
+      <section class="tab-pane" data-pane="widgets" hidden>
+        <div class="switch-list">
+          <label class="switch-row"><span data-i18n="wtab.showDesktop"></span><input type="checkbox" data-setting="showWidgets"><i class="switch"></i></label>
+        </div>
+
+        <h3 data-i18n="wtab.layout"></h3>
+        <label class="field-label">
+          <span data-i18n="wtab.mode"></span>
+          <select id="layoutMode" class="field select">
+            <option value="grid" data-i18n="wtab.grid"></option>
+            <option value="free" data-i18n="wtab.free"></option>
+          </select>
+        </label>
+        <label class="field-label range-label">
+          <span><span data-i18n="wtab.columns"></span> · <b id="layoutColumnsVal"></b></span>
+          <input id="layoutColumns" type="range" min="1" max="6" step="1" value="3" data-i18n-aria="wtab.columns">
+        </label>
+        <label class="field-label range-label">
+          <span><span data-i18n="wtab.gap"></span> · <b id="layoutGapVal"></b></span>
+          <input id="layoutGap" type="range" min="8" max="32" step="2" value="16" data-i18n-aria="wtab.gap">
+        </label>
+
+        <h3 data-i18n="wtab.library"></h3>
+        <div id="panelWidgetLibrary" class="rows"></div>
+
+        <h3 data-i18n="widget.weather"></h3>
+        <form id="cityForm" class="add-row">
+          <input id="cityInput" class="field" type="text" maxlength="40" data-i18n-placeholder="weather.city" data-i18n-aria="weather.cityLabel">
+          <button class="btn soft sm" type="submit" data-i18n="weather.confirm"></button>
+        </form>
+      </section>
+
+      <section class="tab-pane" data-pane="bookmarks" hidden>
+        <div class="switch-list">
+          <label class="switch-row"><span data-i18n="bmTab.show"></span><input type="checkbox" data-setting="showBookmarks"><i class="switch"></i></label>
+        </div>
+
+        <h3 data-i18n="bmTab.sort"></h3>
+        <select class="field select" data-setting="bookmarkSort" data-i18n-aria="bmTab.sort">
+          <option value="manual" data-i18n="bmTab.manual"></option>
+          <option value="title" data-i18n="bmTab.title"></option>
+          <option value="newest" data-i18n="bmTab.newest"></option>
+        </select>
+
+        <h3 data-i18n="bmTab.backup"></h3>
+        <div class="btn-row">
+          <button id="bmExportJsonBtn" class="btn soft sm" type="button" data-i18n="bmTab.exportJson"></button>
+          <button id="bmExportHtmlBtn" class="btn soft sm" type="button" data-i18n="bmTab.exportHtml"></button>
+          <button id="bmImportBtn" class="btn soft sm" type="button" data-i18n="bmTab.import"></button>
+        </div>
+        <input id="bmImportFile" type="file" accept=".json,.html,.htm,application/json,text/html" hidden>
+        <p id="bmStats" class="hint-text"></p>
+
+        <h3 data-i18n="bmTab.folders"></h3>
+        <div id="panelFolders" class="rows"></div>
+        <div class="btn-row">
+          <button id="bmNewFolderBtn" class="btn soft sm" type="button" data-i18n="bmTab.newFolder"></button>
+        </div>
+
+        <h3 data-i18n="bmTab.bookmarks"></h3>
+        <input id="bmPanelSearch" class="field" type="search" data-i18n-placeholder="bmTab.searchPlaceholder" data-i18n-aria="bmTab.searchPlaceholder">
+        <div id="panelBookmarks" class="rows rows-search"></div>
+        <div class="btn-row">
+          <button id="bmNewBtn" class="btn soft sm" type="button" data-i18n="bmTab.newBookmark"></button>
+        </div>
+      </section>
+
+      <section class="tab-pane" data-pane="search" hidden>
+        <h3 data-i18n="searchTab.engine"></h3>
+        <select id="engineSelect" class="field select" data-setting="engine" data-i18n-aria="searchTab.engine"></select>
+        <h3 data-i18n="searchTab.behavior"></h3>
+        <div class="switch-list">
+          <label class="switch-row"><span data-i18n="searchTab.newTab"></span><input type="checkbox" data-setting="openInNewTab"><i class="switch"></i></label>
+          <label class="switch-row"><span data-i18n="searchTab.recents"></span><input type="checkbox" data-setting="recentSearches"><i class="switch"></i></label>
+        </div>
+      </section>
+
+      <section class="tab-pane" data-pane="shortcuts" hidden>
+        <div class="switch-list">
+          <label class="switch-row"><span data-i18n="scTab.show"></span><input type="checkbox" data-setting="showShortcuts"><i class="switch"></i></label>
+        </div>
+        <h3 data-i18n="scTab.mine"></h3>
+        <div id="shortcutList" class="rows"></div>
+        <form id="shortcutForm" class="add-row" novalidate>
+          <input id="scName" class="field" type="text" maxlength="16" data-i18n-placeholder="scTab.name" data-i18n-aria="scTab.nameAria">
+          <input id="scUrl" class="field" type="text" placeholder="github.com" data-i18n-aria="scTab.urlAria" dir="ltr">
+          <button class="add-btn" type="submit" data-i18n-title="scTab.add">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </form>
+        <p id="scError" class="form-error" hidden></p>
+        <button id="resetShortcutsBtn" class="btn ghost full sm-gap" type="button" data-i18n="scTab.reset"></button>
+      </section>
+
+      <section class="tab-pane" data-pane="support" hidden><h3>حمایت از همیار</h3><div id="supportBox" class="support"></div></section>
+      <section class="tab-pane" data-pane="about" hidden>
+        <div class="about">
+          <img class="about-logo" src="icons/logo.svg" width="56" height="56" alt="">
+          <h3 class="about-name">همیار</h3>
+          <p class="about-text" data-i18n="about.description"></p>
+          <p class="about-text" data-i18n="about.made"></p>
+          <p id="aboutVersion" class="about-sign"></p>
+          <div class="btn-row">
+            <button id="exportBtn" class="btn soft sm" type="button" data-i18n="about.export"></button>
+            <button id="importBtn" class="btn soft sm" type="button" data-i18n="about.import"></button>
+          </div>
+          <input id="importFile" type="file" accept="application/json,.json" hidden>
+          <button id="resetAllBtn" class="btn danger full" type="button" data-i18n="about.reset"></button>
+        </div>
+      </section>
+    </div>
+  </aside>
+
+  <aside id="activityPanel" class="activity" aria-hidden="true" data-i18n-aria="activity.title">
+    <header class="activity-head">
+      <h2 data-i18n="activity.title"></h2>
+      <button id="activityClose" class="icon-btn sm" type="button" data-i18n-title="common.close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <div id="activityList" class="activity-list"></div>
+    <p id="activityEmpty" class="activity-empty" data-i18n="activity.empty" hidden></p>
+    <footer class="activity-foot">
+      <button id="activityClear" class="btn ghost sm" type="button" data-i18n="activity.clear" hidden></button>
+    </footer>
+  </aside>
+
+  <div id="launcher" class="launcher" role="dialog" aria-modal="true" data-i18n-aria="launcher.title" hidden>
+    <div class="launcher-panel">
+      <div class="launcher-inputwrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="launcherInput" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="launcher.placeholder" data-i18n-aria="launcher.title" aria-autocomplete="list">
+        <kbd>Esc</kbd>
+      </div>
+      <div id="launcherTabs" class="seg launcher-tabs"></div>
+      <div id="launcherResults" class="launcher-results" role="listbox" data-i18n-aria="launcher.title"></div>
+      <footer class="launcher-foot"><span data-i18n="launcher.hint"></span></footer>
+    </div>
+  </div>
+
+  <dialog id="bmDialog" class="dlg" data-i18n-aria="board.title">
+    <form id="bmForm" class="dlg-form" novalidate>
+      <h3 id="bmDialogTitle"></h3>
+      <label class="field-label"><span data-i18n="bmDlg.url"></span>
+        <input id="bmUrl" class="field" type="text" maxlength="2000" placeholder="github.com" dir="ltr">
+      </label>
+      <label class="field-label"><span data-i18n="bmDlg.title"></span>
+        <input id="bmTitle" class="field" type="text" maxlength="120" data-i18n-placeholder="bmDlg.titlePlaceholder">
+      </label>
+      <details class="more"><summary>گزینه‌های بیشتر</summary>
+      <label class="field-label"><span data-i18n="bmDlg.workspace"></span>
+        <select id="bmWorkspaceSelect" class="field select"></select>
+      </label>
+      <label class="field-label"><span data-i18n="bmDlg.folder"></span>
+        <select id="bmFolderSelect" class="field select"></select>
+      </label>
+      <label class="field-label"><span data-i18n="bmDlg.tags"></span>
+        <input id="bmTags" class="field" type="text" maxlength="300" data-i18n-placeholder="bmDlg.tagsPlaceholder">
+      </label>
+      <label class="field-label"><span data-i18n="bmDlg.desc"></span>
+        <textarea id="bmDesc" class="field" rows="2" maxlength="300"></textarea>
+      </label>
+      <div class="dlg-checks">
+        <label class="switch-row"><span data-i18n="bmDlg.pinned"></span><input id="bmPinned" type="checkbox"><i class="switch"></i></label>
+        <label class="switch-row"><span data-i18n="bmDlg.hidden"></span><input id="bmHidden" type="checkbox"><i class="switch"></i></label>
+      </div>
+      </details>
+      <p id="bmFormError" class="form-error" hidden></p>
+      <div class="dlg-actions">
+        <button id="bmDeleteBtn" class="btn danger sm" type="button" hidden data-i18n="bmDlg.delete"></button>
+        <span class="spacer"></span>
+        <button id="bmCancelBtn" class="btn ghost sm" type="button" data-i18n="bmDlg.cancel"></button>
+        <button class="btn primary sm" type="submit" data-i18n="bmDlg.save"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="folderDialog" class="dlg" data-i18n-aria="board.title">
+    <form id="folderForm" class="dlg-form" novalidate>
+      <h3 id="folderDialogTitle"></h3>
+      <label class="field-label"><span data-i18n="fd.name"></span>
+        <input id="folderName" class="field" type="text" maxlength="60" data-i18n-placeholder="fd.namePlaceholder">
+      </label>
+      <label class="field-label"><span data-i18n="fd.workspace"></span>
+        <select id="folderWorkspaceSelect" class="field select"></select>
+      </label>
+      <label class="field-label"><span data-i18n="fd.parent"></span>
+        <select id="folderParentSelect" class="field select"></select>
+      </label>
+      <div class="field-label"><span data-i18n="fd.icon"></span><div id="folderIcons" class="icon-picks"></div></div>
+      <div class="field-label"><span data-i18n="fd.color"></span><div id="folderColors" class="color-picks"></div></div>
+      <label class="switch-row"><span data-i18n="fd.pinned"></span><input id="folderPinned" type="checkbox"><i class="switch"></i></label>
+      <p id="folderFormError" class="form-error" hidden></p>
+      <div class="dlg-actions">
+        <button id="folderDeleteBtn" class="btn danger sm" type="button" hidden data-i18n="fd.delete"></button>
+        <span class="spacer"></span>
+        <button id="folderCancelBtn" class="btn ghost sm" type="button" data-i18n="fd.cancel"></button>
+        <button class="btn primary sm" type="submit" data-i18n="fd.save"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="wsDialog" class="dlg" data-i18n-aria="ws.title">
+    <form id="wsForm" class="dlg-form" novalidate>
+      <h3 id="wsDialogTitle"></h3>
+      <label class="field-label"><span data-i18n="ws.name"></span>
+        <input id="wsName" class="field" type="text" maxlength="40" data-i18n-placeholder="ws.namePlaceholder">
+      </label>
+      <div class="field-label"><span data-i18n="ws.icon"></span><div id="wsIcons" class="icon-picks"></div></div>
+      <div class="field-label"><span data-i18n="ws.color"></span><div id="wsColors" class="color-picks"></div></div>
+      <label class="switch-row"><span data-i18n="ws.defaultToggle"></span><input id="wsDefault" type="checkbox"><i class="switch"></i></label>
+      <p id="wsFormError" class="form-error" hidden></p>
+      <div class="dlg-actions">
+        <button id="wsDeleteBtn" class="btn danger sm" type="button" hidden data-i18n="ws.delete"></button>
+        <button id="wsDuplicateBtn" class="btn ghost sm" type="button" hidden data-i18n="ws.duplicate"></button>
+        <span class="spacer"></span>
+        <button id="wsCancelBtn" class="btn ghost sm" type="button" data-i18n="common.cancel"></button>
+        <button class="btn primary sm" type="submit" data-i18n="common.save"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
