@@ -28,10 +28,11 @@ async function openSiteTools() {
   select.setAttribute('aria-label', 'تب');
   for (const tab of tabs) select.append(new Option(tab.title, tab.id));
   dialog.append(select);
-  mountTools(dialog, async () => {
+  const sync = mountTools(dialog, async () => {
     if (!await api().permissions.request({ origins: ['<all_urls>'] })) throw new Error('denied');
     return tabs.find((tab) => tab.id === Number(select.value));
   });
+  select.onchange = sync;
 }
 
 export async function openLater() {

@@ -1,3 +1,4 @@
+import { addFavicon } from './link-meta.js';
 import { genie } from './fx.js';
 import { el } from './ui.js';
 
@@ -53,4 +54,26 @@ export function initCollapse() {
   new MutationObserver(fit).observe(grid, { childList: true });
   new ResizeObserver(fit).observe(grid.parentElement);
   fit();
+}
+
+export function initFirstScreen() {
+  const area = document.getElementById('widgetArea');
+  const push = () => {
+    area.style.marginTop = '0px';
+    area.style.marginTop = `${Math.max(48, innerHeight - (area.getBoundingClientRect().top + scrollY) + 24)}px`;
+  };
+  new ResizeObserver(push).observe(document.getElementById('bookmarks'));
+  addEventListener('resize', push);
+  push();
+}
+
+export function initLogos() {
+  const nav = document.getElementById('shortcuts');
+  const fill = () => nav.querySelectorAll('a.shortcut').forEach((a) => {
+    if (a.dataset.logo) return;
+    a.dataset.logo = '1';
+    addFavicon(a.firstElementChild, a.href);
+  });
+  new MutationObserver(fill).observe(nav, { childList: true });
+  fill();
 }
