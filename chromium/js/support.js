@@ -1,13 +1,4 @@
-const SUPPORT = {
-  github: 'https://github.com/velorintech/hamyar',
-  donate: '',
-  card: '',
-  holder: '',
-  channel: 'velorin_team',
-  telegram: 'https://t.me/velorinsupport',
-  author: 'Pooriya Abdollahi — VELORIN Technologies',
-  firefox: 'https://github.com/velorintech/hamyar/raw/main/releases/hamyar-firefox.zip',
-};
+const SUPPORT = { github: 'https://github.com/velorintech/hamyar', donate: '', card: '', holder: '', channel: 'velorin_team', telegram: 'https://t.me/velorinsupport', author: 'Pooriya Abdollahi — VELORIN Technologies', firefox: 'https://github.com/velorintech/hamyar/raw/main/releases/hamyar-firefox.zip' };
 
 import { el } from './ui.js';
 
@@ -27,7 +18,7 @@ export function initSupport() {
   const about = el('div', 'support');
   if (SUPPORT.author) about.append(el('p', 'support-item', `نویسنده: ${SUPPORT.author}`));
   if (SUPPORT.telegram) about.append(link('پشتیبانی در تلگرام', SUPPORT.telegram));
-  about.append(link('راهنمای نصب در کروم', 'guide-chrome.html'));
+  about.append(link('توضیح دانلود', 'guide.html'));
   if (SUPPORT.firefox) about.append(link('دریافت برای فایرفاکس', SUPPORT.firefox));
   document.querySelector('[data-pane="about"]')?.prepend(about);
   if (SUPPORT.card) {
