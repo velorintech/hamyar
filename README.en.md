@@ -28,7 +28,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshot.png" alt="Hamyar: Jalali clock and date, search, shortcuts, bookmarks and the tools dock" width="100%">
+  <img src="docs/themes.gif" alt="Hamyar: Jalali clock and date, search, shortcuts, bookmarks and the tools dock" width="100%">
 </p>
 
 | 🗓️ Jalali & Persian | ⌘ Quick search | 🗂️ Workspaces | 🛠️ Tools on any site | 🔒 Local & private |
